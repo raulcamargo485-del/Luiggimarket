@@ -1,0 +1,97 @@
+[build]
+  publish = "."
+  command = "echo sin-build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # cloud-config.js contiene SOLO valores públicos (URL de Supabase + anon/publishable key),
+  # pensados para estar en el navegador. El escáner de secretos de Netlify los marca por error.
+  SECRETS_SCAN_OMIT_PATHS = "cloud-config.js"
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://res.cloudinary.com; connect-src 'self' https://*.supabase.co https://api.cloudinary.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+[[headers]]
+  for = "/c-*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/html.luiggyfong.1989*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/schema.sql"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/cloud-config.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Única entrada al CMS: /html.luiggyfong.1989 (con o sin "/" final)
+[[redirects]]
+  from = "/html.luiggyfong.1989"
+  to = "/c-80c7d42fcb2ec82919f302f9.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/html.luiggyfong.1989/"
+  to = "/c-80c7d42fcb2ec82919f302f9.html"
+  status = 200
+  force = true
+
+# Rutas "obvias" del CMS: responden 404 como si no existieran
+[[redirects]]
+  from = "/html.luiggyfong.1989.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/admin.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/admin.css"
+  to = "/404.html"
+  status = 404
+  force = true

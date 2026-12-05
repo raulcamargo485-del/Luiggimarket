@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#0f1424;color:#e8ecf5;font:16px/1.5 system-ui,Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+[hidden]{display:none!important}.wrap{max-width:780px;margin:0 auto;padding:14px}
+.card{background:#141b2e;border:1px solid #232c47;border-radius:18px;padding:18px;margin-bottom:16px}
+h1,h2{margin:.6em 0 .3em}h2{font-size:1.15rem}label{display:block;margin:12px 0;color:#9aa6c4;font-weight:600}
+input,select,textarea{width:100%;margin-top:6px;padding:14px;border-radius:14px;border:1px solid #2a3556;background:#1c2540;color:#fff;font:inherit}
+textarea{min-height:90px}input[type=checkbox]{width:auto}
+.btn{background:#f56a10;color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:1rem;margin:6px 6px 6px 0;cursor:pointer}
+.btn.alt,.btn.s{background:#1c2540;border:1px solid #2a3556}.btn.s{padding:8px 14px;font-size:.9rem}.btn.danger{color:#ff8a8a}
+.hint{color:#9aa6c4}.msg.ok,.ok{color:#4ade80}.msg.err,.err{color:#f87171}code{background:#1c2540;padding:2px 6px;border-radius:6px}
+#nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}#nav .btn{white-space:nowrap;flex:none;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #232c47}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat div{background:#1c2540;border-radius:14px;padding:12px}.stat b{display:block;font-size:1.3rem}
+.hp{position:absolute;left:-9999px;opacity:0}
+.emo{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.emo-b{padding:4px 7px;border:1px solid #2a3556;border-radius:8px;background:#1c2540;font-size:1.1rem;cursor:pointer}.vf{font-size:.85rem;margin:2px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;margin:2px}
+.req{color:#f87171;font-size:.75em;font-weight:600}.btn:disabled,button:disabled{opacity:.45;cursor:not-allowed}
